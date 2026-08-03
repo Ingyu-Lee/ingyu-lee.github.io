@@ -81,15 +81,15 @@ Optical flow의 경우 다음과 같음.
 Bounding box의 이전 위치를 기반으로 velocity를 계산해, 현재 위치의 constraint를 설정하여, 일정 radius 바깥은 버리는 filtering이다.
 
 \begin{equation}
-    \mathbf{V}\_{t-1} = \begin{bmatrix} V\_x \\ V\_y \end{bmatrix} = \frac{1}{\Delta t} \begin{bmatrix} x\_{t-1} - x\_{t-2} \\ y\_{t-1} - y\_{t-2} \end{bmatrix}
+    \mathbf{V}\_{t-1} = \begin{bmatrix} V\_x \\\ V\_y \end{bmatrix} = \frac{1}{\Delta t} \begin{bmatrix} x\_{t-1} - x\_{t-2} \\\ y\_{t-1} - y\_{t-2} \end{bmatrix}
 \end{equation}
 
 \begin{equation}
-    C\_t \approx C\_{t-1} + \mathbf{V}\_{t-1} \cdot \Delta t = \begin{bmatrix} 2x\_{t-1} - x\_{t-2} \\ 2y\_{t-1} - y\_{t-2} \end{bmatrix}
+    C\_t \approx C\_{t-1} + \mathbf{V}\_{t-1} \cdot \Delta t = \begin{bmatrix} 2x\_{t-1} - x\_{t-2} \\\ 2y\_{t-1} - y\_{t-2} \end{bmatrix}
 \end{equation}
 
 \begin{equation}
-    S\_t^{(i)} = \begin{cases} 1 & \text{if } \left\| C\_t^{(i)} - C\_t \right\|\_2 \leq d\_{\max} \\ 0 & \text{otherwise} \end{cases}
+    S\_t^{(i)} = \begin{cases} 1 & \text{if } \left\| C\_t^{(i)} - C\_t \right\|\_2 \leq d\_{\max} \\\ 0 & \text{otherwise} \end{cases}
 \end{equation}
 
 ## Exp.
